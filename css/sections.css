@@ -108,7 +108,7 @@
 
 /* ---------- МОБИЛЬНОЕ МЕНЮ ------------------------------ */
 
-.brand-logo { width: 100px; height: 50px; object-fit: contain; flex-shrink: 0; }
+.brand-logo { width: 132px; height: 50px; object-fit: contain; flex-shrink: 0; }
 .review__initial { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 24px; border-radius: 50%; background: var(--lime); color: var(--ink); font-size: var(--t-2xl); }
 .clinic__cell:not(.clinic__cell--tall) img { object-position: center 28%; }
 
