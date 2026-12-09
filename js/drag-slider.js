@@ -12,6 +12,7 @@
     let velocity = 0;
     let lastX = 0;
     let raf = null;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const limit = () => Math.max(track.scrollWidth - root.clientWidth + parseFloat(getComputedStyle(root).paddingRight || 0), 0);
     const clamp = (v) => Math.min(Math.max(v, 0), limit());
@@ -55,7 +56,7 @@
         try { root.releasePointerCapture(pointerId); } catch (_) {}
         pointerId = null;
       }
-      if (Math.abs(velocity) > 1) raf = requestAnimationFrame(glide);
+      if (!reduceMotion.matches && Math.abs(velocity) > 1) raf = requestAnimationFrame(glide);
     }
     root.addEventListener('pointerup', end);
     root.addEventListener('pointercancel', end);

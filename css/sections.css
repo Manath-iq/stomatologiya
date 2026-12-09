@@ -108,7 +108,13 @@
 
 /* ---------- МОБИЛЬНОЕ МЕНЮ ------------------------------ */
 
+.brand-logo { width: 100px; height: 50px; object-fit: contain; flex-shrink: 0; }
+.review__initial { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 24px; border-radius: 50%; background: var(--lime); color: var(--ink); font-size: var(--t-2xl); }
+.clinic__cell:not(.clinic__cell--tall) img { object-position: center 28%; }
+
 .menu {
+  overflow-y: auto;
+  overscroll-behavior: contain;
   position: fixed;
   inset: 0;
   z-index: 99;
@@ -121,7 +127,7 @@
 .menu.is-open { opacity: 1; }
 
 .menu__panel {
-  height: 100%;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -184,7 +190,7 @@
   min-height: min(82vh, 760px);
   padding: var(--s-600) var(--s-600) 0;
   background:
-    radial-gradient(120% 90% at 78% 100%, #3a3d33 0%, transparent 58%),
+    radial-gradient(120% 90% at 78% 100%, #28565c 0%, transparent 58%),
     var(--ink);
 }
 
@@ -1077,7 +1083,7 @@
   background: rgba(255, 255, 255, 0.05);
   transition: background var(--d-mid) var(--ease);
 }
-.pay__list li:hover { background: rgba(190, 230, 110, 0.12); }
+.pay__list li:hover { background: rgba(142, 223, 214, 0.12); }
 .pay__list h3 { font-size: var(--t-lg); line-height: var(--lh-lg); }
 .pay__list p { color: var(--on-dark-2); font-size: var(--t-sm); line-height: var(--lh-sm); }
 

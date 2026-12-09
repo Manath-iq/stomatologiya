@@ -20,6 +20,7 @@
   }
 
   const cards = Array.from(list.children);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const wide = () => window.innerWidth > 900;
   const mid = () => window.innerWidth > 620;
 
@@ -59,6 +60,8 @@
       card.style.zIndex = String(100 - Math.round(abs * 10));
       card.style.opacity = String(fade);
       card.style.pointerEvents = fade < 0.4 ? 'none' : '';
+      card.setAttribute('aria-hidden', String(fade < 0.4));
+      card.querySelectorAll('a').forEach((a) => { a.tabIndex = fade < 0.4 ? -1 : 0; });
       card.classList.toggle('is-active', abs < 0.5);
     });
   }
@@ -72,6 +75,11 @@
   }
 
   function animate() {
+    if (reduceMotion.matches) {
+      offset = target;
+      layout();
+      return;
+    }
     if (!raf) raf = requestAnimationFrame(tick);
   }
 
@@ -81,7 +89,7 @@
   }
 
   function snap() {
-    const projected = offset - velocity * 6;
+    const projected = offset - (reduceMotion.matches ? 0 : velocity * 6);
     target = Math.round(projected / STEP) * STEP;
     animate();
   }

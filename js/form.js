@@ -7,7 +7,6 @@
   const tel = form.querySelector('#f-tel');
   const name = form.querySelector('#f-name');
   const agree = form.querySelector('[name="agree"]');
-  const submit = form.querySelector('.form__submit');
 
   /* --- маска ------------------------------------------- */
   function mask(value) {
@@ -53,7 +52,7 @@
       bad = bad || name;
     }
     if (tel.value.replace(/\D/g, '').length !== 11) {
-      showError(tel, 'Номер неполный. Формат: +7 (843) 216-48-30');
+      showError(tel, 'Номер неполный. Формат: +7 (987) 417-44-55');
       bad = bad || tel;
     }
     if (!agree.checked) {
@@ -62,18 +61,10 @@
     }
     if (bad) { bad.focus(); return; }
 
-    submit.classList.add('is-loading');
-    submit.querySelector('span').textContent = 'Отправляем';
-
-    /* демонстрационный макет: заявка никуда не уходит */
-    setTimeout(() => {
-      submit.classList.remove('is-loading');
-      submit.querySelector('span').textContent = 'Записаться на приём';
-      form.reset();
-      if (ok) {
-        ok.hidden = false;
-        ok.focus?.();
-      }
-    }, 700);
+    /* Только локальная проверка: сетевой отправки и хранения данных нет. */
+    if (ok) {
+      ok.hidden = false;
+      ok.focus();
+    }
   });
 })();

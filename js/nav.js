@@ -33,16 +33,24 @@
   }, { passive: true });
 
   /* --- мобильное меню ---------------------------------- */
+  let closeTimer;
   function setMenu(open) {
+    clearTimeout(closeTimer);
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
     document.body.classList.toggle('is-locked', open);
+    document.querySelectorAll('main, footer, #sticky').forEach((el) => { el.inert = open; });
+    if (open) window.lenis?.stop();
+    else window.lenis?.start();
     if (open) {
       menu.hidden = false;
-      requestAnimationFrame(() => menu.classList.add('is-open'));
+      requestAnimationFrame(() => {
+        if (burger.getAttribute('aria-expanded') === 'true') menu.classList.add('is-open');
+      });
     } else {
       menu.classList.remove('is-open');
-      setTimeout(() => { menu.hidden = true; }, 460);
+      burger.focus({ preventScroll: true });
+      closeTimer = setTimeout(() => { menu.hidden = true; }, 460);
     }
   }
 
@@ -54,6 +62,14 @@
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') setMenu(false);
+    if (e.key !== 'Tab' || burger.getAttribute('aria-expanded') !== 'true') return;
+    const links = Array.from(menu.querySelectorAll('a'));
+    const lastLink = links[links.length - 1];
+    if (e.shiftKey && document.activeElement === burger) {
+      e.preventDefault(); lastLink.focus();
+    } else if (!e.shiftKey && document.activeElement === lastLink) {
+      e.preventDefault(); burger.focus();
+    }
   });
 
   /* --- активный пункт ---------------------------------- */
