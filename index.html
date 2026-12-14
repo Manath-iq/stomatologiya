@@ -17,13 +17,12 @@
 <link rel="icon" href="img/comfort/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/comfort/icon.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="vendor/Manrope.ttf" as="font" type="font/ttf" crossorigin>
 
-<link rel="stylesheet" href="css/tokens.css?v=8">
+<link rel="stylesheet" href="css/tokens.css?v=10">
 <link rel="stylesheet" href="css/base.css?v=8">
 <link rel="stylesheet" href="css/sections.css?v=9">
+<link rel="stylesheet" href="css/clinic.css">
 </head>
 <body>
 
@@ -37,10 +36,10 @@
     </a>
 
     <nav class="nav__links" aria-label="Основная навигация">
-      <a href="#problems">Проблемы</a>
+      <a href="#finder">Подбор врача</a>
       <a href="#services">Услуги и цены</a>
       <a href="#doctors">Врачи</a>
-      <a href="#cases">Эстетика</a>
+      <a href="#offers">Акции</a>
       <a href="#contacts">Контакты</a>
     </nav>
 
@@ -57,9 +56,9 @@
 
 <div class="menu" id="menu" hidden>
   <div class="menu__panel">
-    <a href="#problems"><span>Проблемы</span><i class="num">01</i></a>
+    <a href="#finder"><span>Подбор врача</span><i class="num">01</i></a>
     <a href="#services"><span>Услуги и цены</span><i class="num">02</i></a>
-    <a href="#implants"><span>Имплантация</span><i class="num">03</i></a>
+    <a href="#offers"><span>Акции</span><i class="num">03</i></a>
     <a href="#doctors"><span>Врачи</span><i class="num">04</i></a>
     <a href="#cases"><span>Эстетика улыбки</span><i class="num">05</i></a>
     <a href="#faq"><span>Вопросы</span><i class="num">06</i></a>
@@ -79,7 +78,7 @@
     <div class="hero__slab dark-slab hero-in" id="hero-slab">
 
       <div class="hero__copy">
-        <span class="eyebrow" data-in style="--in-delay:80ms"><span class="pill__dot"></span>Стоматология для всей семьи · Нижнекамск</span>
+        <span class="eyebrow" data-in style="--in-delay:80ms"><span class="pill__dot"></span>Семейная стоматология · Нижнекамск</span>
 
         <h1 class="hero__title" data-in style="--in-delay:160ms">
           <span class="grad">Здоровая улыбка</span><br>
@@ -87,22 +86,21 @@
         </h1>
 
         <p class="hero__lead" data-in style="--in-delay:300ms">
-          Лечим зубы взрослым и детям, восстанавливаем улыбки и исправляем прикус.
-          Ваша семейная стоматология на проспекте Шинников, 54.
+          Принимаем взрослых и детей на проспекте Шинников, 54. Первая консультация — 500 ₽.
         </p>
 
         <div class="hero__actions" data-in style="--in-delay:400ms">
           <a class="btn btn--lime" href="#booking">
-            Записаться на консультацию
+            Записаться
             <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
           </a>
           <a class="btn btn--ghost" href="#services">Услуги и цены</a>
         </div>
 
         <dl class="hero__stats" data-in style="--in-delay:500ms">
-          <div><dt>начало нашей истории</dt><dd class="num">1998</dd></div>
-          <div><dt>под именем «Комфорт»</dt><dd class="num">2003</dd></div>
-          <div><dt>проспект Шинников</dt><dd class="num">54</dd></div>
+          <div><dt>год основания</dt><dd class="num">1998</dd></div>
+          <div><dt>специалистов</dt><dd class="num">16</dd></div>
+          <div><dt>направлений</dt><dd class="num">9</dd></div>
         </dl>
       </div>
 
@@ -120,7 +118,7 @@
         </span>
         <span class="pill hero__pill hero__pill--3" data-in="pill" style="--in-delay:1000ms">
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tooth"/></svg>
-          Первичная консультация — 500 ₽
+          Принимаем по субботам
         </span>
       </div>
 
@@ -168,7 +166,7 @@
       <li class="fan__card">
         <img src="img/gen/fan-01.webp" width="620" height="870" alt="Крупный план улыбки с отсутствующим боковым зубом" loading="lazy">
         <div class="fan__label"><span>Нет одного зуба</span></div>
-        <a class="fan__go" href="#services" aria-label="Нет одного зуба: перейти к услугам">
+        <a class="fan__go" data-find="implant" href="#finder" aria-label="Нет одного зуба: подобрать врача">
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
         </a>
         <p class="fan__note">Обсудим восстановление зуба с помощью импланта и коронки</p>
@@ -176,7 +174,7 @@
       <li class="fan__card">
         <img src="img/gen/fan-02.webp" width="620" height="870" alt="Операционная клиники во время установки импланта" loading="lazy">
         <div class="fan__label"><span>Зуб разрушен под корень</span></div>
-        <a class="fan__go" href="#implants" aria-label="Разрушенный зуб: перейти к имплантации">
+        <a class="fan__go" data-find="therapy" href="#finder" aria-label="Разрушенный зуб: подобрать врача">
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
         </a>
         <p class="fan__note">Врач оценит, можно ли сохранить зуб, и подберёт лечение</p>
@@ -184,7 +182,7 @@
       <li class="fan__card">
         <img src="img/gen/fan-03.webp" width="620" height="870" alt="Трёхмерная модель челюсти с четырьмя имплантами" loading="lazy">
         <div class="fan__label"><span>Нет зубов на челюсти</span></div>
-        <a class="fan__go" href="#implants" aria-label="Полное отсутствие зубов: перейти к имплантации">
+        <a class="fan__go" data-find="prosthetic" href="#finder" aria-label="Полное отсутствие зубов: подобрать врача">
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
         </a>
         <p class="fan__note">Съёмное протезирование и восстановление зубов на имплантах</p>
@@ -192,7 +190,7 @@
       <li class="fan__card">
         <img src="img/gen/fan-04.webp" width="620" height="870" alt="Компьютерная томограмма челюсти на мониторе" loading="lazy">
         <div class="fan__label"><span>Съёмный протез мешает</span></div>
-        <a class="fan__go" href="#services" aria-label="Съёмный протез: перейти к услугам">
+        <a class="fan__go" data-find="prosthetic" href="#finder" aria-label="Съёмный протез: подобрать врача">
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
         </a>
         <p class="fan__note">Проверим посадку протеза и рассмотрим варианты восстановления</p>
@@ -200,15 +198,15 @@
       <li class="fan__card">
         <img src="img/gen/fan-05.webp" width="620" height="870" alt="Керамические виниры на гипсовой модели" loading="lazy">
         <div class="fan__label"><span>Стесняюсь улыбки</span></div>
-        <a class="fan__go" href="#cases" aria-label="Эстетика улыбки: узнать о возможностях">
+        <a class="fan__go" data-find="white" href="#finder" aria-label="Эстетика улыбки: подобрать врача">
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
         </a>
         <p class="fan__note">Реставрация, керамические виниры и профессиональное отбеливание</p>
       </li>
       <li class="fan__card">
         <img src="img/gen/fan-06.webp" width="620" height="870" alt="Прозрачный элайнер в руках ортодонта" loading="lazy">
-        <div class="fan__label"><span>Кривой прикус</span></div>
-        <a class="fan__go" href="#services" aria-label="Исправление прикуса: перейти к услугам">
+        <div class="fan__label"><span>Неровные зубы</span></div>
+        <a class="fan__go" data-find="ortho" href="#finder" aria-label="Исправление прикуса: подобрать врача">
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
         </a>
         <p class="fan__note">Консультация ортодонта и исправление прикуса брекет-системами</p>
@@ -217,16 +215,14 @@
   </div>
 </section>
 
-<!-- ============ TAGLINE ============ -->
-<section class="tagline section" aria-label="О подходе клиники">
-  <div class="shell">
-    <p class="tagline__text" data-words>
-      Комфорт — когда рядом есть врач, которому можно доверить свою улыбку. И улыбки тех, кого вы любите.
-    </p>
-    <div class="tagline__meta" data-reveal>
-      <span class="eyebrow">Как мы работаем</span>
-      <p>Наша история началась с небольшого стоматологического кабинета в 1998 году. Сегодня «Комфорт» объединяет специалистов по лечению взрослых и детей.</p>
+<section class="shell" id="finder" aria-labelledby="finder-title">
+  <div class="finder">
+    <div>
+      <span class="eyebrow">Подбор врача</span>
+      <h2 class="h-section" id="finder-title">С чем вам помочь?</h2>
+      <div id="options"></div>
     </div>
+    <div id="match" aria-live="polite"></div>
   </div>
 </section>
 
@@ -240,7 +236,8 @@
       </div>
       <p class="h-lead" data-reveal>
         Основные направления и стоимость отдельных услуг.
-        Точный объём лечения и итоговую стоимость врач определит после осмотра.
+        Итоговую стоимость врач определит после осмотра.<br>
+        <button class="btn btn--lime prices-link" data-prices>Все цены ↗</button>
       </p>
     </div>
   </div>
@@ -248,42 +245,7 @@
   <div class="drag" id="services-drag" role="group" aria-label="Услуги клиники" tabindex="0">
     <ul class="drag__track">
 
-      <li class="svc">
-        <h3 class="svc__name">Имплантация<br>зубов</h3>
-        <ul class="svc__tags"><li>Osstem</li><li>восстановление зуба</li></ul>
-        <div class="svc__foot">
-          <p class="svc__note">имплантация Osstem; протезирование оплачивается отдельно</p>
-          <p class="svc__price num">23 000 <span>₽</span></p>
-        </div>
-        <a class="svc__link" href="#booking">Записаться</a>
-        <a class="icon-btn svc__go" href="#booking" aria-label="Имплантация: записаться">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
-        </a>
-      </li>
-
-      <li class="svc svc--media">
-        <img src="img/gen/svc-allon4.webp" width="640" height="760" alt="Несъёмный протез на четырёх имплантах" loading="lazy">
-        <h3 class="svc__name svc__name--float">Вернуть улыбку</h3>
-        <ul class="svc__tags svc__tags--float"><li>имплантация</li><li>протезирование</li></ul>
-        <a class="icon-btn icon-btn--dark svc__go" href="#implants" aria-label="Подробнее об имплантации">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
-        </a>
-      </li>
-
-      <li class="svc">
-        <h3 class="svc__name">Протезирование<br>на импланте</h3>
-        <ul class="svc__tags"><li>ортопедия</li><li>восстановление</li></ul>
-        <div class="svc__foot">
-          <p class="svc__note">восстановление коронковой части зуба на импланте</p>
-          <p class="svc__price num">от 38 000 <span>₽</span></p>
-        </div>
-        <a class="svc__link" href="#implants">Подробнее</a>
-        <a class="icon-btn svc__go" href="#implants" aria-label="Протезирование на импланте: подробнее">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
-        </a>
-      </li>
-
-      <li class="svc">
+      <li class="svc" data-service="therapy">
         <h3 class="svc__name">Лечение<br>кариеса</h3>
         <ul class="svc__tags"><li>терапия</li><li>пломбирование</li></ul>
         <div class="svc__foot">
@@ -296,33 +258,29 @@
         </a>
       </li>
 
-      <li class="svc">
-        <h3 class="svc__name">Керамические<br>виниры</h3>
-        <ul class="svc__tags"><li>керамика</li><li>эстетика</li></ul>
-        <div class="svc__foot">
-          <p class="svc__note">безметалловая керамическая коронка или винир</p>
-          <p class="svc__price num">25 000 <span>₽</span></p>
-        </div>
-        <a class="svc__link" href="#cases">Об эстетике улыбки</a>
-        <a class="icon-btn svc__go" href="#cases" aria-label="Виниры: об эстетике улыбки">
+      <li class="svc svc--media" data-service="implant">
+        <img src="img/gen/svc-allon4.webp" width="640" height="760" alt="Несъёмный протез на четырёх имплантах" loading="lazy">
+        <h3 class="svc__name svc__name--float">Вернуть улыбку</h3>
+        <ul class="svc__tags svc__tags--float"><li>имплантация</li><li>протезирование</li></ul>
+        <a class="icon-btn icon-btn--dark svc__go" href="#implants" aria-label="Подробнее об имплантации">
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
         </a>
       </li>
 
-      <li class="svc">
-        <h3 class="svc__name">Исправление<br>прикуса</h3>
-        <ul class="svc__tags"><li>брекеты</li><li>SmartClip SL</li></ul>
+      <li class="svc" data-service="child">
+        <h3 class="svc__name">Детский<br>приём</h3>
+        <ul class="svc__tags"><li>знакомство</li><li>осмотр</li></ul>
         <div class="svc__foot">
-          <p class="svc__note">фиксация металлических брекетов на одну челюсть</p>
-          <p class="svc__price num">45 000 <span>₽</span></p>
+          <p class="svc__note">консультация детского стоматолога</p>
+          <p class="svc__price num">500 <span>₽</span></p>
         </div>
         <a class="svc__link" href="#booking">Записаться</a>
-        <a class="icon-btn svc__go" href="#booking" aria-label="Исправление прикуса: записаться">
+        <a class="icon-btn svc__go" href="#booking" aria-label="Детский приём: записаться">
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
         </a>
       </li>
 
-      <li class="svc">
+      <li class="svc" data-service="hygiene">
         <h3 class="svc__name">Профессиональная<br>гигиена</h3>
         <ul class="svc__tags"><li>чистка</li><li>профилактика</li></ul>
         <div class="svc__foot">
@@ -335,7 +293,59 @@
         </a>
       </li>
 
-      <li class="svc">
+      <li class="svc" data-service="ortho">
+        <h3 class="svc__name">Исправление<br>прикуса</h3>
+        <ul class="svc__tags"><li>брекеты</li><li>SmartClip SL</li></ul>
+        <div class="svc__foot">
+          <p class="svc__note">фиксация металлических брекетов на одну челюсть</p>
+          <p class="svc__price num">45 000 <span>₽</span></p>
+        </div>
+        <a class="svc__link" href="#booking">Записаться</a>
+        <a class="icon-btn svc__go" href="#booking" aria-label="Исправление прикуса: записаться">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
+        </a>
+      </li>
+
+      <li class="svc" data-service="implant">
+        <h3 class="svc__name">Имплантация<br>зубов</h3>
+        <ul class="svc__tags"><li>Osstem</li><li>восстановление зуба</li></ul>
+        <div class="svc__foot">
+          <p class="svc__note">имплантация Osstem; протезирование оплачивается отдельно</p>
+          <p class="svc__price num">23 000 <span>₽</span></p>
+        </div>
+        <a class="svc__link" href="#booking">Записаться</a>
+        <a class="icon-btn svc__go" href="#booking" aria-label="Имплантация: записаться">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
+        </a>
+      </li>
+
+      <li class="svc" data-service="prosthetic">
+        <h3 class="svc__name">Протезирование<br>на импланте</h3>
+        <ul class="svc__tags"><li>ортопедия</li><li>восстановление</li></ul>
+        <div class="svc__foot">
+          <p class="svc__note">восстановление коронковой части зуба на импланте</p>
+          <p class="svc__price num">от 38 000 <span>₽</span></p>
+        </div>
+        <a class="svc__link" href="#booking">Записаться</a>
+        <a class="icon-btn svc__go" href="#booking" aria-label="Протезирование на импланте: записаться">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
+        </a>
+      </li>
+
+      <li class="svc" data-service="prosthetic">
+        <h3 class="svc__name">Керамические<br>виниры</h3>
+        <ul class="svc__tags"><li>керамика</li><li>эстетика</li></ul>
+        <div class="svc__foot">
+          <p class="svc__note">безметалловая керамическая коронка или винир</p>
+          <p class="svc__price num">25 000 <span>₽</span></p>
+        </div>
+        <a class="svc__link" href="#cases">Об эстетике улыбки</a>
+        <a class="icon-btn svc__go" href="#cases" aria-label="Виниры: об эстетике улыбки">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
+        </a>
+      </li>
+
+      <li class="svc" data-service="surgery">
         <h3 class="svc__name">Удаление<br>восьмёрки</h3>
         <ul class="svc__tags"><li>хирургия</li><li>зуб мудрости</li></ul>
         <div class="svc__foot">
@@ -344,19 +354,6 @@
         </div>
         <a class="svc__link" href="#booking">Записаться</a>
         <a class="icon-btn svc__go" href="#booking" aria-label="Удаление восьмёрки: записаться">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
-        </a>
-      </li>
-
-      <li class="svc">
-        <h3 class="svc__name">Детский<br>приём</h3>
-        <ul class="svc__tags"><li>знакомство</li><li>осмотр</li></ul>
-        <div class="svc__foot">
-          <p class="svc__note">консультация детского стоматолога</p>
-          <p class="svc__price num">500 <span>₽</span></p>
-        </div>
-        <a class="svc__link" href="#booking">Записаться</a>
-        <a class="icon-btn svc__go" href="#booking" aria-label="Детский приём: записаться">
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
         </a>
       </li>
@@ -372,7 +369,7 @@
   <div class="shell">
     <p class="services__legal" data-reveal>
       Цены на отдельные услуги приведены по прайсу клиники и не являются публичной офертой.
-      Актуальную стоимость уточняйте при записи. <a href="https://comfortnk.ru/price" target="_blank" rel="noopener">Полный прайс</a>.
+      Актуальную стоимость уточняйте при записи. <button class="inline-link" data-prices>Полный прайс</button>.
     </p>
   </div>
 </section>
@@ -396,55 +393,46 @@
       <article class="orbit__item orbit__item--1" data-reveal>
         <h3><span class="pill__dot"></span>Osstem</h3>
         <p>Имплантация системой Osstem — 23 000 ₽ по прайсу клиники. Возможность установки определяется после консультации.</p>
-        <a href="#booking">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg></a>
+        <a href="#booking" data-book="implant" data-row="2">Записаться <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg></a>
       </article>
 
       <article class="orbit__item orbit__item--2" data-reveal>
         <h3><span class="pill__dot"></span>Inno</h3>
         <p>Имплантация системой Inno — 29 000 ₽. Врач поможет выбрать решение с учётом состояния зубов и костной ткани.</p>
-        <a href="#booking">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg></a>
+        <a href="#booking" data-book="implant" data-row="3">Записаться <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg></a>
       </article>
 
       <article class="orbit__item orbit__item--3" data-reveal>
         <h3><span class="pill__dot"></span>Anthogyr Axiom</h3>
         <p>Имплантация системой Anthogyr Axiom — 29 000 ₽. Этапы восстановления и протезирования обсуждаются индивидуально.</p>
-        <a href="#booking">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg></a>
+        <a href="#booking" data-book="implant" data-row="4">Записаться <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg></a>
       </article>
 
       <article class="orbit__item orbit__item--4" data-reveal>
         <h3><span class="pill__dot"></span>Astra Tech</h3>
         <p>Имплантация системой Astra Tech — 35 000 ₽. Коронка и другие этапы протезирования рассчитываются отдельно.</p>
-        <a href="#booking">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg></a>
+        <a href="#booking" data-book="implant" data-row="5">Записаться <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg></a>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ ПОКАЗАНИЯ ============ -->
-<section class="indications">
+<!-- ============ АКЦИИ ============ -->
+<section class="section" id="offers">
   <div class="shell">
-    <div class="indications__slab slab">
-      <div class="indications__head">
-        <h2 class="h-section" data-reveal>Когда стоит обсудить<br>имплантацию с врачом</h2>
-        <p class="h-lead" data-reveal>
-          Решение начинается с осмотра. Врач оценит состояние полости рта и расскажет о подходящих вариантах.
-        </p>
-      </div>
-
-      <ul class="indications__list">
-        <li data-reveal><span class="num">01</span><h3>Не хватает одного или нескольких зубов</h3><p>На консультации можно сравнить имплантацию, мостовидные и съёмные конструкции.</p></li>
-        <li data-reveal><span class="num">02</span><h3>Хочется сохранить соседние зубы</h3><p>Имплант может стать самостоятельной опорой для коронки. Подходит ли этот вариант, определит врач.</p></li>
-        <li data-reveal><span class="num">03</span><h3>Съёмный протез неудобен</h3><p>Ортопед проверит конструкцию и расскажет, какие способы фиксации доступны в вашем случае.</p></li>
-        <li data-reveal><span class="num">04</span><h3>Зуб сильно разрушен</h3><p>Сначала важно оценить возможность его сохранения. Если это невозможно, обсудить восстановление.</p></li>
-        <li data-reveal><span class="num">05</span><h3>Нужен понятный план</h3><p>Обсудите с хирургом и ортопедом последовательность этапов, сроки и стоимость лечения.</p></li>
-      </ul>
-
-      <p class="indications__watermark" aria-hidden="true">Комфорт</p>
+    <div class="section-head">
+      <h2 class="h-section">Акции клиники</h2>
+      <p class="h-lead">Уточните у администратора сроки и условия предложений перед записью.</p>
+    </div>
+    <div class="offers">
+      <article><h3>Профессиональная гигиена</h3><strong>5 000 ₽</strong>
+        <a class="btn btn--lime" href="#booking" data-book="hygiene">Записаться на чистку ↗</a></article>
+      <article><h3>Скидка для пенсионеров</h3><strong>10%</strong>
+        <a class="btn btn--ghost" href="tel:+79874174455">Уточнить по телефону ↗</a></article>
     </div>
   </div>
 </section>
 
-<!-- ============ ТРИ ШАГА ============ -->
 <section class="steps section" id="steps">
   <div class="shell">
     <div class="section-head">
@@ -493,56 +481,8 @@
       </p>
     </div>
 
-    <ul class="doctors__grid">
-      <li class="doc" data-reveal>
-        <div class="doc__photo">
-          <img src="img/comfort/vaziev.webp" width="640" height="800" alt="Вазиев Рамиль Фирдависович" loading="lazy">
-          <span class="pill doc__badge">Практика с 1995 года</span>
-        </div>
-        <h3>Рамиль Вазиев</h3>
-        <p class="doc__role">Главный врач, стоматолог-ортопед</p>
-        <dl class="doc__facts">
-          <div><dt>Направление</dt><dd>Протезирование</dd></div>
-          <div><dt>Образование</dt><dd>Казанский ГМИ</dd></div>
-        </dl>
-      </li>
-      <li class="doc" data-reveal>
-        <div class="doc__photo">
-          <img src="img/comfort/islamova.webp" width="640" height="800" alt="Исламова Айгуль Флусовна" loading="lazy">
-          <span class="pill doc__badge">Практика с 2016 года</span>
-        </div>
-        <h3>Айгуль Исламова</h3>
-        <p class="doc__role">Стоматолог-терапевт</p>
-        <dl class="doc__facts">
-          <div><dt>Направление</dt><dd>Реставрация зубов</dd></div>
-          <div><dt>Образование</dt><dd>Пермский ГМУ</dd></div>
-        </dl>
-      </li>
-      <li class="doc" data-reveal>
-        <div class="doc__photo">
-          <img src="img/comfort/pilschikov.webp" width="640" height="800" alt="Пильщиков Денис Олегович" loading="lazy">
-          <span class="pill doc__badge">Практика с 2014 года</span>
-        </div>
-        <h3>Денис Пильщиков</h3>
-        <p class="doc__role">Стоматолог-хирург, имплантолог</p>
-        <dl class="doc__facts">
-          <div><dt>Направление</dt><dd>Имплантация</dd></div>
-          <div><dt>Образование</dt><dd>Казанский ГМУ</dd></div>
-        </dl>
-      </li>
-      <li class="doc" data-reveal>
-        <div class="doc__photo">
-          <img src="img/comfort/rangulova.webp" width="640" height="800" alt="Рангулова Айгуль Ригелевна" loading="lazy">
-          <span class="pill doc__badge">Практика с 2018 года</span>
-        </div>
-        <h3>Айгуль Рангулова</h3>
-        <p class="doc__role">Детский стоматолог-терапевт</p>
-        <dl class="doc__facts">
-          <div><dt>Направление</dt><dd>Лечение детей</dd></div>
-          <div><dt>Образование</dt><dd>Пермский ГМУ</dd></div>
-        </dl>
-      </li>
-    </ul>
+    <ul class="doctors__grid" id="team"></ul>
+    <button class="btn btn--ghost" id="expand-team" aria-controls="team" aria-expanded="false">Все специалисты (16)</button>
   </div>
 </section>
 
@@ -622,13 +562,14 @@
       </h2>
 
       <figure class="review" data-reveal>
-        <span class="review__initial" aria-hidden="true">А</span>
-        <blockquote>
-          <p class="review__lead">«Айгуль Флусовна — отличный специалист, и хочется поблагодарить её за профессиональную и аккуратную, качественную работу».</p>
-          <p>«Отвечает на все вопросы, подробно рассказывает о каждом действии. Всегда довольна результатом и рекомендую её как лучшего стоматолога друзьям и близким».</p>
-        </blockquote>
+        <div class="review-nav">
+          <button class="icon-btn" aria-label="Предыдущий отзыв" data-step="-1">←</button>
+          <span class="num"></span>
+          <button class="icon-btn" aria-label="Следующий отзыв" data-step="1">→</button>
+        </div>
+        <blockquote aria-live="polite"><p class="review__lead"></p><p></p></blockquote>
         <figcaption>
-          <a href="https://prodoctorov.ru/nizhnekamsk/lpu/91176-komfort/#otzivi" target="_blank" rel="noopener">Отзыв пациента на ПроДокторов</a>
+          <a href="https://prodoctorov.ru/nizhnekamsk/lpu/91176-komfort/#otzivi" target="_blank" rel="noopener">Читать на ПроДокторов</a>
           <span class="muted num">13 августа 2025</span>
         </figcaption>
       </figure>
@@ -651,7 +592,7 @@
         <h2 class="h-section" data-reveal>Ваш «Комфорт».<br>На Шинников, 54</h2>
       </div>
       <p class="h-lead" data-reveal>
-        Здесь заботятся об улыбках взрослых и детей. Приходите познакомиться с клиникой и своим врачом.
+        В 1998 году мы открыли небольшой стоматологический кабинет в Нижнекамске. С декабря 2003 года работаем под именем «Комфорт».
       </p>
     </div>
 
@@ -672,37 +613,6 @@
   </div>
 </section>
 
-<!-- ============ ОПЛАТА ============ -->
-<section class="pay section" id="pay">
-  <div class="shell">
-    <div class="pay__slab dark-slab">
-      <div class="pay__head">
-        <span class="eyebrow" data-reveal>Для всей семьи</span>
-        <h2 class="h-section" data-reveal>Разные задачи.<br>Одна знакомая клиника</h2>
-      </div>
-      <ul class="pay__list">
-        <li data-reveal>
-          <h3>Сохранить свои зубы</h3>
-          <p>Лечение кариеса, пульпита и периодонтита. Терапевт поможет разобраться в причине боли и выбрать лечение.</p>
-        </li>
-        <li data-reveal>
-          <h3>Позаботиться о ребёнке</h3>
-          <p>Детская стоматология: от профилактики и обучения чистке зубов до лечения молочных и постоянных зубов.</p>
-        </li>
-        <li data-reveal>
-          <h3>Восстановить улыбку</h3>
-          <p>Имплантация, коронки и съёмные протезы. Хирург и ортопед помогут подобрать подходящий вариант.</p>
-        </li>
-        <li data-reveal>
-          <h3>Поддерживать результат</h3>
-          <p>Профессиональная гигиена и профилактические осмотры помогают заботиться о здоровье зубов каждый день.</p>
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FAQ ============ -->
 <section class="faq section" id="faq">
   <div class="shell">
     <div class="faq__layout">
@@ -741,10 +651,9 @@
     <div class="booking__slab slab">
       <div class="booking__copy">
         <span class="eyebrow" data-reveal>Запись</span>
-        <h2 class="h-section" data-reveal>Приходите на диагностику.<br>Дальше решите сами</h2>
+        <h2 class="h-section" data-reveal>Запись на приём</h2>
         <p class="h-lead" data-reveal>
-          Расскажите, что вас беспокоит, и выберите направление.
-          Начните с консультации, чтобы разобраться в вариантах лечения.
+          Выберите направление и специалиста. Время приёма согласуйте с администратором по телефону.
         </p>
         <ul class="booking__points">
           <li><span class="pill__dot"></span>Первичная консультация — 500 ₽</li>
@@ -752,7 +661,7 @@
         </ul>
       </div>
 
-      <form class="form" id="booking-form" novalidate>
+      <form class="form" id="booking-form" method="dialog" novalidate>
         <div class="form__row">
           <label for="f-name">Как вас зовут</label>
           <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Ваше имя" aria-describedby="err-name" required>
@@ -767,13 +676,13 @@
         <div class="form__row">
           <label for="f-svc">С чем пришли</label>
           <select id="f-svc" name="service">
-            <option>Консультация имплантолога</option>
-            <option>Лечение зуба</option>
-            <option>Виниры и эстетика</option>
-            <option>Исправление прикуса</option>
-            <option>Гигиена</option>
-            <option>Детский приём</option>
+            <option value="">Первичная консультация</option>
           </select>
+          <p id="picked" hidden></p>
+        </div>
+        <div class="form__row">
+          <label for="f-doctor">Специалист</label>
+          <select id="f-doctor" name="doctor"></select>
         </div>
         <label class="form__check">
           <input type="checkbox" name="agree" aria-describedby="err-agree" required>
@@ -786,17 +695,36 @@
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
         </button>
         <p class="form__ok" id="form-ok" role="status" tabindex="-1" hidden>
-          Для подтверждения времени приёма позвоните: <a href="tel:+79874174455">+7 (987) 417-44-55</a>.
+          Чтобы завершить запись, позвоните администратору по номеру <a href="tel:+79874174455">+7 (987) 417-44-55</a>.
         </p>
       </form>
     </div>
   </div>
 </section>
 
+<section class="section shell" id="contacts">
+  <div class="location">
+    <div>
+      <span class="eyebrow">Контакты</span>
+      <h2 class="h-section">Шинников, 54</h2>
+      <p>Нижнекамск, проспект Шинников, 54</p>
+      <p>Пн–пт &nbsp; 08:00–20:00<br>Сб &nbsp; 10:00–18:00<br>Вс &nbsp; выходной</p>
+      <a href="tel:+79874174455" class="num">+7 (987) 417-44-55</a>
+      <a class="btn btn--lime" href="https://yandex.ru/maps/?rtext=~55.6567716%2C51.8344230" target="_blank" rel="noopener">Построить маршрут ↗</a>
+    </div>
+    <div class="map"><img src="img/comfort/exterior.webp" loading="lazy" alt="Вход в клинику">
+      <button type="button" class="btn" id="show-map">Показать карту</button>
+      <iframe hidden title="Клиника Комфорт на Яндекс Картах" data-src="https://yandex.ru/map-widget/v1/?ll=51.8344230%2C55.6567716&amp;z=17&amp;pt=51.8344230%2C55.6567716,pm2rdm" allowfullscreen></iframe></div>
+  </div>
+</section>
 </main>
+<dialog id="detail" data-lenis-prevent aria-labelledby="detail-title">
+  <button class="icon-btn dismiss" aria-label="Закрыть">×</button>
+  <div id="detail-body"></div>
+</dialog>
 
 <!-- ============ ФУТЕР ============ -->
-<footer class="footer" id="contacts">
+<footer class="footer">
   <div class="shell">
     <div class="footer__top">
       <div class="footer__brand">
@@ -844,7 +772,7 @@
 
 <!-- ============ STICKY BAR ============ -->
 <div class="sticky" id="sticky" hidden>
-  <p class="sticky__text">Не знаете, нужен ли вам имплант?</p>
+  <p class="sticky__text">Поможем выбрать врача</p>
   <a class="btn btn--lime btn--sm" href="#booking">
     Получить консультацию
     <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
@@ -900,17 +828,19 @@
 }
 </script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
 <script src="js/hero-in.js?v=2" defer></script>
 <script src="js/nav.js" defer></script>
 <script src="js/reveal.js" defer></script>
 <script src="js/counters.js" defer></script>
 <script src="js/fan-carousel.js?v=2" defer></script>
-<script src="js/drag-slider.js" defer></script>
+<script src="js/drag-slider.js?v=2" defer></script>
 <script src="js/before-after.js" defer></script>
 <script src="js/form.js" defer></script>
+<script src="js/prices.js" defer></script>
+<script src="js/clinic.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

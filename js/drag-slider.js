@@ -14,7 +14,7 @@
     let raf = null;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    const limit = () => Math.max(track.scrollWidth - root.clientWidth + parseFloat(getComputedStyle(root).paddingRight || 0), 0);
+    const limit = () => Math.max(track.scrollWidth - root.clientWidth + parseFloat(getComputedStyle(root).paddingLeft) + parseFloat(getComputedStyle(root).paddingRight), 0);
     const clamp = (v) => Math.min(Math.max(v, 0), limit());
 
     function apply() {
