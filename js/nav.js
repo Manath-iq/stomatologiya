@@ -15,8 +15,10 @@
     const down = y > last && y > 240;
     nav.classList.toggle('is-hidden', down && !menu.classList.contains('is-open'));
     if (sticky) {
+      const visible = y > 900 && !isFooterVisible();
       sticky.hidden = false;
-      sticky.classList.toggle('is-in', y > 900 && !isFooterVisible());
+      sticky.inert = !visible;
+      sticky.classList.toggle('is-in', visible);
     }
     last = y;
     ticking = false;
@@ -39,7 +41,7 @@
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
     document.body.classList.toggle('is-locked', open);
-    document.querySelectorAll('main, footer, #sticky').forEach((el) => { el.inert = open; });
+    document.querySelectorAll('main, footer, #sticky, .tool-button').forEach((el) => { el.inert = open; });
     if (open) window.lenis?.stop();
     else window.lenis?.start();
     if (open) {
@@ -49,6 +51,7 @@
       });
     } else {
       menu.classList.remove('is-open');
+      onScroll();
       burger.focus({ preventScroll: true });
       closeTimer = setTimeout(() => { menu.hidden = true; }, 460);
     }

@@ -2,16 +2,27 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<script>
+if (location.pathname.startsWith('/stomatologiya/')) {
+  const base = document.createElement('base');
+  base.href = '/stomatologiya/';
+  document.head.append(base);
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Страница не найдена — Комфорт</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/comfort/icon.png" type="image/png">
 <link rel="preload" href="vendor/Manrope.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="css/tokens.css?v=10">
-<link rel="stylesheet" href="css/base.css?v=3">
-<link rel="stylesheet" href="css/sections.css?v=3">
+<link rel="stylesheet" data-design href="css/base.css?v=8">
+<link rel="stylesheet" data-design href="css/sections.css?v=9">
+<link rel="stylesheet" href="css/access.css">
+<script src="js/access.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#error">Перейти к содержимому</a>
+<script>document.querySelector('.skip-link').href = location.pathname + location.search + '#error';</script>
 <header class="nav">
   <div class="nav__inner">
     <a class="nav__brand" href="index.html"><img class="brand-logo" src="img/comfort/wordmark.webp" width="512" height="82" alt="Комфорт"></a>
@@ -22,7 +33,7 @@
   </div>
 </header>
 
-<main class="shell err">
+<main class="shell err" id="error">
   <p class="err__code num">404</p>
   <h1 class="page__title">Такой страницы нет,<br>но зубы мы лечим по-прежнему</h1>
   <p class="h-lead" style="margin-inline:auto">
@@ -30,6 +41,7 @@
   </p>
   <div style="display:flex;gap:var(--s-100);justify-content:center;flex-wrap:wrap">
     <a class="btn btn--lime" href="index.html">На главную</a>
+    <a class="btn btn--ghost" href="index.html#directory">Карта сайта и поиск</a>
     <a class="btn btn--ghost" href="tel:+79874174455">Позвонить в клинику</a>
   </div>
 </main>

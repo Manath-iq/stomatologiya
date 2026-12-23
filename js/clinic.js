@@ -65,9 +65,13 @@
   };
   function openDetail(markup) {
     body.innerHTML = markup;
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
+    else $('.dismiss').focus();
     dialog.scrollTop = 0;
   }
+  dialog.addEventListener('close', () => {
+    if (!dialog.open) body.replaceChildren();
+  });
   $('.dismiss').onclick = () => dialog.close();
   dialog.onclick = e => {
     if (e.target === dialog) dialog.close();
@@ -92,6 +96,12 @@
     refresh();
     if (!expand) $('#doctors').scrollIntoView();
   };
+  function example(g) {
+    const price = g.example.join(' · ');
+    if (g.key !== 'implant') return price;
+    const restoration = groups.find(group => group.key === 'prosthetic').rows[5][1];
+    return `${price}<br>Протезирование на импланте — отдельно, ${restoration}`;
+  }
   function profile(id, selected) {
     const d = team.find(item => item.id === id);
     const key = selected || d.keys[0];
@@ -102,7 +112,7 @@
       ${d.year ? `<b>Практика с ${d.year} года</b>` : ''}
       <p>${d.focus}</p>
       ${d.education ? `<b>Образование</b><p>${d.education}</p>` : ''}
-      <p>${g.example.join(' · ')}</p>
+      <p>${example(g)}</p>
       <a class="btn btn--lime" href="#booking" data-book="${key}" data-doctor="${id}">Записаться к врачу ↗</a></div>
     </div>`);
   }
@@ -115,18 +125,25 @@
     $('#match').innerHTML = d ? `
       <button data-profile="${d.id}" data-key="${key}">${d.portrait}<span>${d.short} ↗<small>${d.role}</small></span></button>
       <h3>${g.category}</h3>
-      <p>${g.example.join(' · ')}</p>
+      <p>${example(g)}</p>
       <a class="btn btn--lime" href="#booking" data-book="${key}" data-doctor="${d.id}">Записаться ↗</a>` :
       `<h3>ЛОР-приём</h3><p>Расписание оториноларинголога и стоимость консультации уточните у администратора.</p>
       <a class="btn btn--lime" href="tel:+79874174455">+7 (987) 417-44-55</a>`;
   }
   find('therapy');
 
+  const normalize = value => value.toLowerCase().replaceAll('ё','е').trim()
+    .replace(/брекет(ы|ов|ами|ах)/gu,'брекет').replace(/имплант(ы|ов)/gu,'имплант')
+    .replace(/винир(ы|ов)/gu,'винир').replace(/\s+/gu,' ');
+  function matchesQuery(text, query) {
+    const source = normalize(text);
+    return query.split(' ').every(word => source.includes(word));
+  }
   function prices() {
     openDetail(`<div class="price-list">
       <h2 id="detail-title">Услуги и цены</h2>
       <input type="search" aria-label="Поиск по прайсу" placeholder="Например, кариес или брекеты">
-      <p class="empty" hidden>Ничего не нашли. Попробуйте другое название.</p>
+      <p class="empty" role="status"></p>
       ${groups.filter(g => g.rows.length).map((g,i) => `
         <details ${i === 0 ? 'open' : ''}><summary>${g.category}</summary>
         ${g.rows.map(([name,price],j) => `
@@ -135,7 +152,6 @@
         </details>`).join('')}
       <p>ЛОР-приём и актуальные цены уточняйте по телефону <a href="tel:+79874174455">+7 (987) 417-44-55</a>.</p>
     </div>`);
-    const normalize = value => value.toLowerCase().replaceAll('ё','е').trim();
     body.querySelector('input').oninput = e => {
       const q = normalize(e.target.value);
       let count = 0;
@@ -143,14 +159,14 @@
         const category = normalize(section.querySelector('summary').textContent);
         let matches = 0;
         section.querySelectorAll('a').forEach(link => {
-          link.hidden = !normalize(category+' '+link.textContent).includes(q);
+          link.hidden = !matchesQuery(category+' '+link.textContent,q);
           if (!link.hidden) matches++;
         });
         section.hidden = !matches;
         section.open = q ? !!matches : i === 0;
         count += matches;
       });
-      $('.empty').hidden = !!count;
+      $('.empty').textContent = !q ? '' : count ? `Найдено: ${count}` : 'Ничего не нашли. Попробуйте другое название.';
     };
   }
 
@@ -160,15 +176,23 @@
     doctor.replaceChildren(new Option('Подберёт администратор',''));
     (key ? forService(key) : team).forEach(d => doctor.add(new Option(d.short,d.id)));
     doctor.value = id;
+    updateLabel();
     const item = groups.find(g => g.key === key)?.rows[row];
     $('#picked').hidden = !item;
     $('#picked').textContent = item ? item.join(' · ') : '';
     $('#form-ok').hidden = true;
   }
+  function updateLabel() {
+    const label = $('#choice-label');
+    label.textContent = service.value ? [service.selectedOptions[0].text, doctor.value && doctor.selectedOptions[0].text]
+      .filter(Boolean).join(' · ') + '.' : 'Выберите направление и специалиста.';
+    label.classList.toggle('selected', !!service.value);
+  }
   choose();
   service.onchange = () => choose(service.value);
   doctor.onchange = () => {
     if (!service.value && doctor.value) choose(team.find(d => d.id === doctor.value).keys[0], doctor.value);
+    else updateLabel();
   };
   $('#booking-form').addEventListener('input', () => $('#form-ok').hidden = true);
 
@@ -211,17 +235,98 @@
     button.onclick = () => gallery(i);
   });
 
+  function survey() {
+    openDetail($('#survey').innerHTML);
+    const form = body.querySelector('form');
+    const fields = [...form.querySelectorAll('select')];
+    const result = form.querySelector('[role=status]');
+    fields.forEach(field => {
+      field.add(new Option('Выберите оценку',''));
+      for (let score = 1; score <= 5; score++) field.add(new Option(score,score));
+    });
+    form.onchange = () => { result.hidden = true; };
+    form.onsubmit = event => {
+      event.preventDefault();
+      const text = fields.map(field => `${field.parentElement.firstChild.textContent}: ${field.value}/5`).join('\n');
+      $('#survey-text').textContent = text;
+      $('#survey-email').href = `mailto:stomus_nk@mail.ru?subject=${encodeURIComponent('Оценка условий приёма')}&body=${encodeURIComponent(text)}`;
+      result.hidden = false;
+      $('#survey-email').focus();
+    };
+  }
+
+  function directory() {
+    openDetail(`<div class="price-list directory">
+      <h2 id="detail-title">Карта сайта и поиск</h2>
+      <input type="search" aria-label="Поиск по сайту" placeholder="Услуга, врач или вопрос">
+      <div role="status"></div><nav aria-label="Карта сайта"></nav></div>`);
+    const input = body.querySelector('input');
+    const list = body.querySelector('nav');
+    const entries = [];
+    function add(label, href, keywords = '', data = {}, searchOnly = false) {
+      const item = document.createElement(href ? 'a' : 'button');
+      if (href) item.href = href;
+      item.textContent = label;
+      Object.assign(item.dataset, data);
+      list.append(item);
+      entries.push({item, text: label+' '+keywords, searchOnly});
+    }
+    const sections = {
+      main:'Главная', problems:'С чем обращаются', finder:'Подбор врача', services:'Услуги и цены',
+      implants:'Имплантация', offers:'Акции', steps:'Этапы лечения', doctors:'Врачи', cases:'Эстетика улыбки',
+      reviews:'Отзывы', clinic:'О клинике', faq:'Частые вопросы', booking:'Запись на приём',
+      contacts:'Контакты, адрес и часы работы', patients:'Пациентам'
+    };
+    for (const [id,label] of Object.entries(sections)) {
+      const section = id === 'main' ? $('.hero') : document.getElementById(id);
+      const text = id === 'doctors' || id === 'faq' ? '' : section.textContent;
+      add(label, '#'+id, text + (id === 'contacts' ? ' телефон график режим работы проезд 79874174455' : ''));
+      if (id === 'services') add('Полный прайс',null,'стоимость цен',{prices:''});
+    }
+    add('Оценить условия приёма', null, 'анкета качество услуг', {survey:''});
+    add('Политика конфиденциальности','privacy.html','персональные данные');
+    add('Условия оказания услуг','privacy.html#terms','договор');
+    team.forEach(d => add(`${d.name} · ${d.role}`, null, `${d.focus} ${d.education || ''}`, {profile:d.id},true));
+    groups.forEach(g => g.rows.forEach(([name,price],row) => {
+      add(`${name} · ${price} — к записи`, '#booking', g.category+' '+g.title, {book:g.key,row},true);
+    }));
+    document.querySelectorAll('#faq details').forEach((detail,i) => {
+      detail.id = `question-${i}`;
+      add(detail.querySelector('summary').textContent+'?', '#'+detail.id,detail.textContent,{},true);
+    });
+    function filter() {
+      const q = normalize(input.value);
+      let total = 0;
+      entries.forEach(({item,text,searchOnly}) => {
+        item.hidden = q ? !matchesQuery(text,q) : searchOnly;
+        if (!item.hidden) total++;
+      });
+      body.querySelector('[role=status]').textContent = !q ? '' : total ? `Найдено: ${total}` : 'Ничего не нашли. Попробуйте другой запрос.';
+    }
+    input.oninput = filter;
+    filter();
+    input.focus();
+  }
+  if (location.hash === '#directory') directory();
+
   document.addEventListener('click', e => {
     const link = e.target.closest('button,a');
     if (!link || e.defaultPrevented) return;
     const data = link.dataset;
+    if (link.closest('.directory') && link.hash?.startsWith('#question-')) $(link.hash).open = true;
+    if (link.closest('.directory') && link.getAttribute('href')?.startsWith('#')) dialog.close();
+    if ('directory' in data) directory();
+    if ('survey' in data) survey();
     if (data.find) find(data.find);
     if (data.profile) profile(data.profile, data.key);
     if ('prices' in data) prices();
     if (data.step) showReview(Number(data.step));
     if (link.hash === '#booking') {
       if (dialog.open) dialog.close();
-      choose(data.book || link.closest('[data-service]')?.dataset.service, data.doctor, data.row);
+      const match = $('#match').getBoundingClientRect();
+      const selection = link.closest('#sticky') && match.bottom > 0 && match.top < innerHeight
+        ? $('#match [data-book]')?.dataset : null;
+      choose(selection?.book || data.book || link.closest('[data-service]')?.dataset.service, selection?.doctor || data.doctor, data.row);
       window.lenis?.resize();
     }
   });

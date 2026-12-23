@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Комфорт — стоматология для всей семьи в Нижнекамске</title>
 <meta name="description" content="Стоматология «Комфорт» в Нижнекамске: лечение зубов, имплантация, протезирование и детский приём. Проспект Шинников, 54. Телефон +7 987 417-44-55.">
@@ -20,9 +21,11 @@
 <link rel="preload" href="vendor/Manrope.ttf" as="font" type="font/ttf" crossorigin>
 
 <link rel="stylesheet" href="css/tokens.css?v=10">
-<link rel="stylesheet" href="css/base.css?v=8">
-<link rel="stylesheet" href="css/sections.css?v=9">
-<link rel="stylesheet" href="css/clinic.css">
+<link rel="stylesheet" data-design href="css/base.css?v=8">
+<link rel="stylesheet" data-design href="css/sections.css?v=9">
+<link rel="stylesheet" data-design href="css/clinic.css">
+<link rel="stylesheet" href="css/access.css">
+<script src="js/access.js" defer></script>
 </head>
 <body>
 
@@ -44,6 +47,9 @@
     </nav>
 
     <div class="nav__side">
+      <button class="tool-button" type="button" data-directory aria-label="Поиск по сайту и карта сайта" title="Поиск по сайту и карта сайта" aria-haspopup="dialog">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+      </button>
       <a class="nav__phone num" href="tel:+79874174455">+7 (987) 417-44-55</a>
       <a class="btn btn--lime btn--sm" href="#booking">Записаться</a>
       <button class="nav__burger" id="burger" type="button"
@@ -90,15 +96,15 @@
         </p>
 
         <div class="hero__actions" data-in style="--in-delay:400ms">
-          <a class="btn btn--lime" href="#booking">
-            Записаться
+          <a class="btn btn--lime" href="#finder">
+            Подобрать врача
             <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
           </a>
           <a class="btn btn--ghost" href="#services">Услуги и цены</a>
         </div>
 
         <dl class="hero__stats" data-in style="--in-delay:500ms">
-          <div><dt>год основания</dt><dd class="num">1998</dd></div>
+          <div><dt>начало истории</dt><dd class="num">1998</dd></div>
           <div><dt>специалистов</dt><dd class="num">16</dd></div>
           <div><dt>направлений</dt><dd class="num">9</dd></div>
         </dl>
@@ -172,7 +178,7 @@
         <p class="fan__note">Обсудим восстановление зуба с помощью импланта и коронки</p>
       </li>
       <li class="fan__card">
-        <img src="img/gen/fan-02.webp" width="620" height="870" alt="Операционная клиники во время установки импланта" loading="lazy">
+        <img src="img/gen/fan-02.webp" width="620" height="870" alt="Иллюстрация процедуры имплантации" loading="lazy">
         <div class="fan__label"><span>Зуб разрушен под корень</span></div>
         <a class="fan__go" data-find="therapy" href="#finder" aria-label="Разрушенный зуб: подобрать врача">
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
@@ -492,11 +498,11 @@
     <div class="section-head">
       <div>
         <span class="eyebrow" data-reveal>Эстетика улыбки</span>
-        <h2 class="h-section" data-reveal>До и после.<br>Потяните за ползунок</h2>
+        <h2 class="h-section" data-reveal>До и после.<span class="slider-hint"><br>Потяните за ползунок</span></h2>
       </div>
       <p class="h-lead" data-reveal>
         Форма, оттенок и целостность зубов меняют восприятие улыбки.
-        Сравните варианты, перемещая ползунок. Метод лечения подбирается на консультации.
+        На иллюстрациях показаны возможные изменения. Это не фотографии работ клиники. Метод лечения подбирается на консультации.
       </p>
     </div>
 
@@ -653,7 +659,8 @@
         <span class="eyebrow" data-reveal>Запись</span>
         <h2 class="h-section" data-reveal>Запись на приём</h2>
         <p class="h-lead" data-reveal>
-          Выберите направление и специалиста. Время приёма согласуйте с администратором по телефону.
+          <span id="choice-label" aria-live="polite">Выберите направление и специалиста.</span>
+          Время приёма согласуйте с администратором по телефону.
         </p>
         <ul class="booking__points">
           <li><span class="pill__dot"></span>Первичная консультация — 500 ₽</li>
@@ -695,7 +702,7 @@
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-ur"/></svg>
         </button>
         <p class="form__ok" id="form-ok" role="status" tabindex="-1" hidden>
-          Чтобы завершить запись, позвоните администратору по номеру <a href="tel:+79874174455">+7 (987) 417-44-55</a>.
+          Данные не отправлены. Записаться можно по телефону <a href="tel:+79874174455">+7 (987) 417-44-55</a>.
         </p>
       </form>
     </div>
@@ -717,7 +724,35 @@
       <iframe hidden title="Клиника Комфорт на Яндекс Картах" data-src="https://yandex.ru/map-widget/v1/?ll=51.8344230%2C55.6567716&amp;z=17&amp;pt=51.8344230%2C55.6567716,pm2rdm" allowfullscreen></iframe></div>
   </div>
 </section>
+<section class="shell patient-tools" id="patients" aria-labelledby="patients-title">
+  <h2 class="h-section" id="patients-title">Пациентам</h2>
+  <nav aria-label="Информация для пациентов">
+    <button type="button" data-directory aria-haspopup="dialog">Карта сайта и поиск</button>
+    <button type="button" data-vision>Версия для слабовидящих</button>
+    <button type="button" data-survey aria-haspopup="dialog">Оценить условия приёма</button>
+    <a href="privacy.html#terms">Условия оказания услуг</a>
+    <a href="https://cr.minzdrav.gov.ru/" target="_blank" rel="noopener">Клинические рекомендации Минздрава ↗</a>
+    <a href="https://pravo.gov.ru/" target="_blank" rel="noopener">Официальный портал правовой информации ↗</a>
+  </nav>
+</section>
 </main>
+<template id="survey">
+  <form class="survey" method="dialog">
+    <h2 id="detail-title">Оцените условия приёма</h2>
+    <p>Выберите оценку от 1 (очень плохо) до 5 (отлично). Не указывайте данные о здоровье.</p>
+    <label>Удобство записи<select name="booking" required></select></label>
+    <label>Время ожидания<select name="wait" required></select></label>
+    <label>Комфорт и доступность помещений<select name="comfort" required></select></label>
+    <label>Вежливость сотрудников<select name="staff" required></select></label>
+    <p>Сайт подготовит письмо с оценками. Отправьте его самостоятельно из почтового приложения. Клиника увидит ваш адрес электронной почты.</p>
+    <button type="submit" class="btn btn--lime">Подготовить письмо</button>
+    <div hidden role="status">
+      <a class="btn btn--lime" id="survey-email">Открыть почту ↗</a>
+      <p>Если приложение не открылось, скопируйте ответы и отправьте их на stomus_nk@mail.ru:</p>
+      <p id="survey-text"></p>
+    </div>
+  </form>
+</template>
 <dialog id="detail" data-lenis-prevent aria-labelledby="detail-title">
   <button class="icon-btn dismiss" aria-label="Закрыть">×</button>
   <div id="detail-body"></div>
@@ -758,6 +793,8 @@
       <a href="#doctors">Врачи</a>
       <a href="#cases">Эстетика улыбки</a>
       <a href="#faq">Вопросы</a>
+      <a href="#patients">Пациентам</a>
+      <button type="button" class="inline-link" data-directory aria-haspopup="dialog">Карта сайта</button>
       <a href="privacy.html">Политика конфиденциальности</a>
       <a href="privacy.html#terms">Условия оказания услуг</a>
     </nav>
@@ -832,15 +869,15 @@
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
 <script src="js/hero-in.js?v=2" defer></script>
-<script src="js/nav.js" defer></script>
+<script src="js/nav.js?v=2" defer></script>
 <script src="js/reveal.js" defer></script>
 <script src="js/counters.js" defer></script>
-<script src="js/fan-carousel.js?v=2" defer></script>
-<script src="js/drag-slider.js?v=2" defer></script>
+<script src="js/fan-carousel.js?v=3" defer></script>
+<script src="js/drag-slider.js?v=3" defer></script>
 <script src="js/before-after.js" defer></script>
 <script src="js/form.js" defer></script>
 <script src="js/prices.js" defer></script>
-<script src="js/clinic.js" defer></script>
-<script src="js/main.js" defer></script>
+<script src="js/clinic.js?v=2" defer></script>
+<script src="js/main.js?v=2" defer></script>
 </body>
 </html>

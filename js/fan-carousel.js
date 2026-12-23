@@ -47,7 +47,15 @@
   }
 
   function layout() {
+    const reading = document.documentElement.classList.contains('vision');
     cards.forEach((card, i) => {
+      card.hidden = reading && i >= originals.length;
+      if (reading) {
+        card.removeAttribute('style');
+        card.removeAttribute('aria-hidden');
+        card.querySelector('a').tabIndex = 0;
+        return;
+      }
       const t = wrap(i * STEP - offset) / STEP;
       const abs = Math.abs(t);
       const rot = clamp(t * 7, -34, 34);
@@ -61,7 +69,7 @@
       card.style.opacity = String(fade);
       card.style.pointerEvents = fade < 0.4 ? 'none' : '';
       card.setAttribute('aria-hidden', String(fade < 0.4));
-      card.querySelectorAll('a').forEach((a) => { a.tabIndex = fade < 0.4 ? -1 : 0; });
+      card.querySelectorAll('a').forEach((a) => { a.tabIndex = abs < 0.5 ? 0 : -1; });
       card.classList.toggle('is-active', abs < 0.5);
     });
   }
@@ -96,6 +104,7 @@
 
   /* --- перетаскивание ---------------------------------- */
   root.addEventListener('pointerdown', (e) => {
+    if (document.documentElement.classList.contains('vision')) return;
     if (e.target.closest('a')) return;
     dragging = true;
     pointerId = e.pointerId;
@@ -132,6 +141,7 @@
   document.querySelector('[data-fan="next"]')?.addEventListener('click', () => step(1));
 
   root.addEventListener('keydown', (e) => {
+    if (document.documentElement.classList.contains('vision')) return;
     if (e.key === 'ArrowLeft')  { e.preventDefault(); step(-1); }
     if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
   });

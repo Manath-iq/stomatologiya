@@ -30,6 +30,7 @@
     }
 
     root.addEventListener('pointerdown', (e) => {
+      if (document.documentElement.classList.contains('vision')) return;
       if (e.target.closest('a')) return;
       dragging = true;
       pointerId = e.pointerId;
@@ -62,6 +63,7 @@
     root.addEventListener('pointercancel', end);
 
     root.addEventListener('keydown', (e) => {
+      if (document.documentElement.classList.contains('vision')) return;
       const step = root.querySelector('.drag__track > *')?.offsetWidth || 320;
       if (e.key === 'ArrowLeft')  { e.preventDefault(); offset = clamp(offset - step); apply(); }
       if (e.key === 'ArrowRight') { e.preventDefault(); offset = clamp(offset + step); apply(); root.classList.add('is-dragged'); }

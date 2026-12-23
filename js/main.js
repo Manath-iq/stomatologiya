@@ -5,6 +5,7 @@
 
   /* --- Lenis ------------------------------------------- */
   let lenis = null;
+  const reading = () => document.documentElement.classList.contains('vision');
   if (!reduce && typeof window.Lenis !== 'undefined') {
     lenis = new window.Lenis({
       lerp: 0.16,           /* догоняем колесо почти сразу, без «резинового» хвоста */
@@ -13,6 +14,9 @@
       syncTouch: false,     /* на тач-экранах остаётся нативная прокрутка */
     });
     window.lenis = lenis;
+    const syncMotion = () => { lenis.options.smoothWheel = !reading(); };
+    syncMotion();
+    window.addEventListener('resize', syncMotion);
 
     function raf(time) {
       lenis.raf(time);
@@ -24,13 +28,16 @@
   /* якорные ссылки — через Lenis, иначе штатно */
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href^="#"]');
-    if (!link) return;
+    if (!link || e.defaultPrevented) return;
     const id = link.getAttribute('href');
     if (id === '#' || id.length < 2) return;
     const node = document.querySelector(id);
     if (!node) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(node, { offset: -96, duration: 0.9 });
+    if (!node.hasAttribute('tabindex')) node.tabIndex = -1;
+    node.focus({preventScroll:true});
+    if (reading()) node.scrollIntoView({behavior: 'instant'});
+    else if (lenis) lenis.scrollTo(node, { offset: -96, duration: 0.9 });
     else node.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   });
 
